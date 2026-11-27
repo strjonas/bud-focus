@@ -5,7 +5,7 @@ import json, plistlib, shutil, subprocess, sys
 from version import VERSION, BUILD
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD = ROOT / '.local' / 'swift-build'
+SWIFT_BUILD = ROOT / '.local' / 'swift-build'
 # Keep updates on the notarized installation once the owner chose that build.
 signed = '--signed' in sys.argv or ('--adhoc' not in sys.argv and Path('/Applications/Bud.app/Contents/Library/SystemExtensions/dev.bud.app.filter.systemextension').exists())
 folder = (Path('/Applications') if signed else Path.home() / 'Applications') / 'Bud.app' / 'Contents'
@@ -16,11 +16,11 @@ if signed:
     subprocess.run(['xcrun', 'stapler', 'validate', str(source)], check=True)
     subprocess.run(['ditto', str(source), str(folder.parent)], check=True)
 else:
-    subprocess.run(['swift','build','--package-path',str(ROOT/'apps/macos'),'--scratch-path',str(BUILD),'-c','release'],check=True)
+    subprocess.run(['swift','build','--package-path',str(ROOT/'apps/macos'),'--scratch-path',str(SWIFT_BUILD),'-c','release'],check=True)
     (folder/'MacOS').mkdir(parents=True,exist_ok=True)
     (folder/'Resources').mkdir(exist_ok=True)
     binary = folder/'MacOS'/'Bud'
-    shutil.copy2(BUILD/'release'/'Bud',binary)
+    shutil.copy2(SWIFT_BUILD/'release'/'Bud',binary)
     binary.chmod(0o755)
     with (folder/'Info.plist').open('wb') as file:
         plistlib.dump({'CFBundleName':'Bud','CFBundleDisplayName':'Bud','CFBundleExecutable':'Bud','CFBundleIdentifier':'dev.bud.app',

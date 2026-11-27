@@ -5,6 +5,9 @@ import {build} from 'esbuild';
 import {mkdir} from 'node:fs/promises';
 import {randomBytes,createHash} from 'node:crypto';
 import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
+import {readFileSync} from 'node:fs';
+// File names follow the release version, so a version bump needs no test edits.
+const V=JSON.parse(readFileSync('package.json','utf8')).version,APK=`Bud-Android-${V}.apk`;
 import {INITIAL_PROFILE,HOUR,DAY} from '../packages/core/policy.ts';
 await mkdir('.local/runtime-tests',{recursive:true});
 await build({entryPoints:['tests/runtime-worker.ts'],outfile:'.local/runtime-tests/worker.js',bundle:true,format:'esm',platform:'neutral',mainFields:['module','main'],conditions:['workerd','worker','browser'],external:['cloudflare:workers','node:*'],target:'es2023'});
@@ -48,7 +51,7 @@ try{
   const browserAuthed=await ok('http','/api/downloads/android',{headers:{...guiHeaders,Accept:'text/html'}});
   assert.equal(browserAuthed.status,200);assert.equal(browserAuthed.body,'test-package');
   const browserMissing=await ok('http','/api/downloads/chrome',{headers:{...guiHeaders,Accept:'text/html'}});
-  assert.equal(browserMissing.status,302);assert.equal(browserMissing.headers.location,'https://github.com/strjonas/bud-focus/releases/download/v0.5.0/Bud-Chrome-0.5.0.zip','Unpackaged builds come from the public release');
+  assert.equal(browserMissing.status,302);assert.equal(browserMissing.headers.location,`https://github.com/strjonas/bud-focus/releases/download/v${V}/Bud-Chrome-${V}.zip`,'Unpackaged builds come from the public release');
   const returnDownload='/download?app=android&start=1';
   const downloadAuth=await ok('http','/auth/login?next='+encodeURIComponent(returnDownload));
   assert.equal(downloadAuth.status,302);
@@ -57,15 +60,15 @@ try{
   for(const invalid of ['/download?app=unknown','/download?app=android&next=https://evil.example','//evil.example','/download?app=android%0d%0aLocation:evil'])
     assert.equal((await ok('http','/auth/login?next='+encodeURIComponent(invalid))).status,400,'Only exact supported download returns are allowed');
   assert.equal((await ok('http','/api/downloads/macos-filter')).status,401);
-  assert.equal((await ok('http','/_downloads/Bud-Mac-0.5.0-filter.zip',{headers:guiHeaders})).status,404);
+  assert.equal((await ok('http',`/_downloads/Bud-Mac-${V}-filter.zip`,{headers:guiHeaders})).status,404);
   assert.equal((await ok('http','/api/downloads/android',{headers:{Authorization:'Bearer '+device.token}})).status,401);
-  for(const path of ['/_downloads/Bud-Android-0.5.0.apk','/%5fdownloads/Bud-Android-0.5.0.apk','/_downloads%2fBud-Android-0.5.0.apk','/assets/../_downloads/Bud-Android-0.5.0.apk']) {
+  for(const path of ['/_downloads/'+APK,'/%5fdownloads/'+APK,'/_downloads%2f'+APK,'/assets/../_downloads/'+APK]) {
     assert.equal((await ok('http',path,{headers:guiHeaders})).status,404,'Private download must not leak via asset aliases');
   }
   const download=await ok('http','/api/downloads/android',{headers:guiHeaders});
   assert.equal(download.status,200);assert.equal(download.body,'test-package');
   assert.equal(download.headers['content-type'],'application/vnd.android.package-archive');
-  assert.equal(download.headers['content-disposition'],'attachment; filename="Bud-Android-0.5.0.apk"');
+  assert.equal(download.headers['content-disposition'],`attachment; filename="${APK}"`);
   assert.equal(download.headers['cache-control'],'private, no-store');
   assert.equal((await ok('http','/api/downloads/unknown',{headers:guiHeaders})).status,404);
   assert.equal((await ok('http','/api/downloads/chrome',{headers:guiHeaders})).status,302,'Unpackaged download redirects to the public release');

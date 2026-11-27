@@ -3,6 +3,7 @@ import {UserState} from '../apps/server/user-state.ts';
 import {Directory} from '../apps/server/directory.ts';
 import realWorker,{defaultHandler} from '../apps/server/index.ts';
 import {userState,type Env} from '../apps/server/types.ts';
+import {RELEASE_FILES} from '../packages/core/version.ts';
 export {UserState,Directory};
 export default {
   async fetch(request:Request,env:Env,ctx:ExecutionContext){
@@ -15,7 +16,7 @@ export default {
       const testEnv={...env,ASSETS:{fetch:async (request:Request) => {
         const asset=new URL(request.url).pathname;
         if(asset==='/')return new Response('<div id="root"></div>',{headers:{'Content-Type':'text/html'}});
-        if(asset==='/_downloads/Bud-Android-0.5.0.apk')return new Response('test-package',{headers:{'Content-Type':'application/octet-stream'}});
+        if(asset==='/_downloads/'+RELEASE_FILES.android.file)return new Response('test-package',{headers:{'Content-Type':'application/octet-stream'}});
         return new Response('Missing test asset',{status:404});
       }}} as Env;
       const response=await (method==='oauth'?realWorker:defaultHandler).fetch(new Request(env.PUBLIC_ORIGIN+path,init),testEnv,ctx);

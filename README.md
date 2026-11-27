@@ -104,7 +104,7 @@ Native clients: `pnpm setup:android` (downloads Java, the Android SDK and an emu
 | [apps/ios](apps/ios) | Screen Time prototype, not usable yet |
 | [packages/core](packages/core) | Scheduling, policy and rule matching shared by server, dashboard and extension |
 
-[ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the design and its invariants. [CONTRIBUTING.md](CONTRIBUTING.md) covers how to send changes.
+[ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the design and its invariants, [CONTRIBUTING.md](CONTRIBUTING.md) how to send changes, and [RELEASING.md](docs/RELEASING.md) how releases are built and published.
 
 ## License
 

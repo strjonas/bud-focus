@@ -5,6 +5,7 @@ import { dayBands, nowFraction } from "../../packages/core/day.ts";
 import { addDays, localParts } from "../../packages/core/time.ts";
 import { deviceIssues, formatDuration } from "../../packages/core/status.ts";
 import type { Dashboard } from "./agent-view.ts";
+import { VERSION } from "../../packages/core/version.ts";
 
 export const DAY_URI = "ui://bud/day.html";
 export const DAY_URI_OPENAI = "ui://bud/day-openai.html";
@@ -147,7 +148,7 @@ addEventListener("message",e=>{const m=e.data;if(!m||m.jsonrpc!=="2.0")return;
  else if(m.method==="ui/notifications/host-context-changed")theme(m.params);
  else if(m.id!=null&&(m.method==="ui/resource-teardown"||m.method==="ping"))parent.postMessage({jsonrpc:"2.0",id:m.id,result:{}},"*")});
 if(window.openai){const pull=()=>{theme({theme:window.openai.theme});render(window.openai.toolResponseMetadata&&window.openai.toolResponseMetadata["bud/day"])};addEventListener("openai:set_globals",pull);pull()}
-else send("ui/initialize",{appInfo:{name:"Bud",version:"0.5.0"},appCapabilities:{availableDisplayModes:["inline"]},protocolVersion:"2026-01-26"}).then(r=>{theme(r.hostContext);notify("ui/notifications/initialized",{})});
+else send("ui/initialize",{appInfo:{name:"Bud",version:"${VERSION}"},appCapabilities:{availableDisplayModes:["inline"]},protocolVersion:"2026-01-26"}).then(r=>{theme(r.hostContext);notify("ui/notifications/initialized",{})});
 new ResizeObserver(size).observe(document.body);
 </script></body></html>`;
 }
