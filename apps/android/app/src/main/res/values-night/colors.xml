@@ -1,0 +1,16 @@
+<resources>
+    <color name="paper">#0F1214</color>
+    <color name="raised">#171B1E</color>
+    <color name="ink">#E6E9E4</color>
+    <color name="muted">#9AA39F</color>
+    <color name="faint">#5D6662</color>
+    <color name="rule">#272C2F</color>
+    <color name="live">#8C9EFF</color>
+    <color name="on_live">#0F1214</color>
+    <color name="lime">#D8F04A</color>
+    <color name="wait">#E2A24E</color>
+    <color name="danger">#FF8A7A</color>
+    <color name="on_ink">#0F1214</color>
+    <color name="block_bg">#26345A</color>
+    <color name="block_ink">#EEF1FF</color>
+</resources>

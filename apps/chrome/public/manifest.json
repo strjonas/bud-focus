@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Bud Focus",
+  "version": "0.5.0",
+  "description": "Block distracting websites on your schedule, with your dashboard or AI assistant. Requires the Bud companion app for Mac.",
+  "icons": {
+    "16": "icons/bud-16.png",
+    "32": "icons/bud-32.png",
+    "48": "icons/bud-48.png",
+    "128": "icons/bud-128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9gMtZ13+dA6v+XsJ1AoXBYv645sTz6tRl8gbrNABu/cS9bBKdBPsnwC8qpi0hh0m2jU0lB5VpQF/+De5dDEvTh+W6nlDZDy2WCpjc7TXseBBOeQabCQDn7tjTZvWBdgfv5ntdmTe5Nf2fjbWcYgpUsiXa33b/zXDXIUrwnjf447NwAzsT2XLIMBDLngBaGKPv4PzG7OJI6h1XAsUDA4qQMxKIx03yRlxxCh8sBcVQzqGDMP2Y0a0j0qsaGixnrnrwwl+HxfOju2pEKkMag/M9EODOSJA79FRdTw40KJqINXkCrIczlR2HZ+hstB7LsH09o7Cm0of82szguxzPgq6iQIDAQAB",
+  "permissions": [
+    "storage",
+    "alarms",
+    "nativeMessaging",
+    "declarativeNetRequest",
+    "webNavigation",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Bud Focus",
+    "default_icon": {
+      "16": "icons/bud-16.png",
+      "32": "icons/bud-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.js",
+        "page.css",
+        "fonts/recursive.woff2"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}

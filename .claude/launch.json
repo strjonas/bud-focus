@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bud-local",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev:full"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "bud-ui-fixtures",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "preview:ui"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "bud-hosted-local",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "exec",
+        "wrangler",
+        "dev",
+        "--config",
+        "config/wrangler.example.jsonc",
+        "--port",
+        "8788",
+        "--var",
+        "PUBLIC_ORIGIN:http://localhost:8788",
+        "--var",
+        "ACCOUNTS:open",
+        "--var",
+        "DEV_LOGIN:local"
+      ],
+      "port": 8788
+    }
+  ]
+}

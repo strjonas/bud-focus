@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Bud</string>
+    <string name="accessibility_description">Bud checks the foreground app and Instagram Reels controls to enforce your focus sessions. Screen content stays on this device. You can disable this permission in Android settings.</string>
+    <string name="app_functions_description">Start focus blocks on this phone, check what is blocked, and get your goal and options when you want to open something.</string>
+</resources>

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "types": ["node", "chrome"]
+  },
+  "include": ["packages/**/*.ts", "tests/**/*.ts", "apps/server/**/*.ts", "apps/web/src/**/*.tsx", "apps/web/src/**/*.ts", "apps/web/src/**/*.d.ts", "apps/chrome/src/**/*.ts", "worker-configuration.d.ts"]
+}

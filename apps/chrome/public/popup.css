@@ -1,0 +1,72 @@
+@font-face {
+  font-family: "Recursive";
+  src: url("fonts/recursive.woff2") format("woff2");
+  font-weight: 300 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #eef0f4;
+  --ink: #1b243b;
+  --muted: #586176;
+  --line: #c9ced8;
+  --accent: #26345a;
+  --on-accent: #f2f4f8;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  width: 320px;
+  height: auto;
+  margin: 0;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 14px/1.5 "Recursive", system-ui, sans-serif;
+}
+
+main { padding: 20px; }
+header { font-size: 20px; font-weight: 550; }
+header span { margin-right: 4px; }
+#status { margin: 20px 0 6px; overflow-wrap: anywhere; }
+#revision {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-variation-settings: "MONO" 1;
+  overflow-wrap: anywhere;
+}
+#revision:empty { display: none; }
+.actions { display: flex; gap: 8px; margin-top: 20px; }
+button {
+  flex: 1;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#dashboard { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+button:hover:not(:disabled) { filter: brightness(.9); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #181f2d;
+    --ink: #e4e8f0;
+    --muted: #a1aec2;
+    --line: #414b5f;
+    --accent: #cadb93;
+    --on-accent: #181f2d;
+  }
+}

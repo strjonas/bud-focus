@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bud · How it works</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/help.css"></head>
+<body><main><nav><a href="/">Bud dashboard</a><a href="/guide.html">Setup & downloads</a></nav>
+<h1>How Bud works</h1>
+<p>One schedule, stored on your server and copied to your devices. Set it in the dashboard or through your assistant.</p>
+<div class="flow" aria-label="Dashboard or assistant sends a schedule to Cloudflare, which delivers it to paired devices"><div class="box"><strong>You</strong><small>Web dashboard<br>ChatGPT / Claude → MCP</small></div><div class="arrow" aria-hidden="true">→</div><div class="box"><strong>Cloudflare</strong><small>Login, rules, schedules<br>Device delivery & receipts</small></div><div class="arrow" aria-hidden="true">→</div><div class="box"><strong>Your devices</strong><small>Android · Mac + Chrome<br>Store and enforce locally</small></div></div>
+<div class="wrap"><table><thead><tr><th>Component</th><th>Where</th><th>Job</th></tr></thead><tbody>
+<tr><td>Dashboard + MCP</td><td>Cloudflare Worker</td><td>Manual controls and authenticated assistant commands. No model runs here.</td></tr>
+<tr><td>State</td><td>Cloudflare SQLite Durable Object + KV</td><td>Schedules, profiles, paired devices, delivery receipts and OAuth data.</td></tr>
+<tr><td>Sign-in</td><td>Passkey (optionally GitHub)</td><td>Verify the single owner. No password; GitHub, if used, gets no repository permission.</td></tr>
+<tr><td>Android app</td><td>Your phone</td><td>Accessibility blocks apps, Reels and websites in common browsers. Alarms start and end cached intervals.</td></tr>
+<tr><td>Android push (optional)</td><td>Firebase Cloud Messaging</td><td>Tell Bud to fetch a new schedule right away. Without it, Bud checks about every 15 minutes.</td></tr>
+<tr><td>Mac helper + Chrome extension</td><td>Your Mac</td><td>WebSocket updates, local cache, app hiding and Chrome website/section blocks.</td></tr>
+</tbody></table></div>
+<h2>What a command does</h2><p>The assistant calls the remote HTTPS MCP endpoint. Bud checks your OAuth grant and fixed limits, stores the schedule, then notifies your devices. Each device fetches it, saves it and sends a receipt. Push is a wake-up hint; the saved deadline controls expiry, even offline.</p>
+<h2>Cost and access</h2><p>Cloudflare Free and Firebase Spark; no Google billing account linked to this project. Free quotas can stop sync. Bud adds no AI usage charge; your existing assistant subscription still applies. Keep these plans unchanged.</p><p>Only the owner pairs devices and grants assistant access. Authorized assistants can manage profiles and sessions, including temporary exceptions and early ends. Blocks can be one-off or recurring, with one-year safety bounds for duration and start horizon. Manual controls share one two-minute emergency brake across current blocks per 24 hours and one early end per seven days. Fixed limits and essential apps remain protected.</p>
+<h2>Current status</h2><p class="status">Personal release with named app pickers, recurring schedules and focus-coaching tools. The owner verified Chrome website blocking. A live assistant command delivered an app block to the Pixel while Bud was closed; the test app opened again after expiry. Actual Reels detection and the desktop/phone assistant matrix still need testing.</p>
+<p>These are personal focus controls. Permissions can be disabled, the extension removed or the helper quit. Instagram updates can change Reels detection. iOS and iPadOS are outside this version. Other Mac browsers need the optional notarized whole-site filter and OS approval; its runtime is still being verified. On Android, websites are blocked only in the supported browsers.</p>
+<p class="foot">Single owner per deployment. Others can host their own instance. Setup is still a test-build process, with no store installers or automatic app updates.</p>
+</main></body></html>

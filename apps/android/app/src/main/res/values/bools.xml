@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppFunctions need Android 16 (API 36); the generated service class must not load earlier. -->
+    <bool name="app_functions">false</bool>
+</resources>

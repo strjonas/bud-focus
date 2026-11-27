@@ -1,0 +1,21 @@
+<resources>
+    <!-- Same palette as the web dashboard (apps/web/src/style.css). -->
+    <color name="paper">#ECEEE9</color>
+    <color name="raised">#F7F8F4</color>
+    <color name="ink">#161B19</color>
+    <color name="muted">#5D6762</color>
+    <color name="faint">#98A19C</color>
+    <color name="rule">#D2D7D0</color>
+    <!-- Protected time: night indigo. -->
+    <color name="live">#26345A</color>
+    <color name="on_live">#EEF1FF</color>
+    <!-- Opened briefly / now: highlighter lime. -->
+    <color name="lime">#D8F04A</color>
+    <color name="wait">#A8600C</color>
+    <color name="danger">#B3261E</color>
+    <color name="on_ink">#ECEEE9</color>
+    <color name="block_bg">#26345A</color>
+    <color name="block_ink">#EEF1FF</color>
+    <!-- The launcher icon stays light in dark mode, like the mark on paper. -->
+    <color name="icon_paper">#ECEEE9</color>
+</resources>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bud · Add this device</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/help.css"></head>
+<body><main><nav><a href="/">Bud</a><a href="/guide">Help</a></nav>
+<h1 id="title">Add this device to Bud</h1>
+<div id="ready" hidden>
+<ol id="steps">
+<li id="get"><p id="get-text">Get Bud.</p><p><button class="button" id="download" type="button">Download Bud</button></p></li>
+<li id="pair"><p id="pair-text">Open Bud. It is already filled in: check the server name and confirm with <strong>Pair</strong>.</p><p><a class="button" id="open" href="#">Open Bud</a></p></li>
+</ol>
+<p id="terminal" hidden class="muted">Or paste this into Terminal, which installs and opens Bud for you:<br><code id="command"></code></p>
+<p id="iphone" hidden>Bud for iPhone is not available yet. Your assistant can protect your Mac and Android phone today.</p>
+<p class="muted">Typing it instead? Server <code id="server"></code> · code <code id="code"></code></p>
+<p class="status" id="status" role="status" hidden></p>
+</div>
+<p id="missing" hidden>This setup link is incomplete. Ask your assistant to add this device again, or create a code under <a href="/#devices">Devices</a>.</p>
+<p class="foot">A setup link works once and expires after ten minutes. Bud asks before it pairs.</p>
+</main><script src="/pair.js" type="module"></script></body></html>

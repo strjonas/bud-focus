@@ -1,0 +1,24 @@
+.local/
+# Your instance's Wrangler config (pnpm self-host writes it). Template: config/wrangler.example.jsonc
+/wrangler.jsonc
+CLAUDE.local.md
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+__pycache__/
+apps/android/.gradle/
+apps/android/local.properties
+apps/android/**/build/
+apps/macos/.build/
+apps/macos/build/
+*.keystore
+*.jks
+google-services.json
+**/service-account*.json
+site/dist/
